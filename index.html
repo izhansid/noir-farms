@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TajaKhet</title>
+<meta name="claude:search" content="NOIR Farms pre-booking page for farm vegetables: cucumber, fenugreek leaves, ladies finger and pumpkin, marked available soon. Visitors tick vegetables and send a pre-booking message on WhatsApp.">
+<style>
+:root{--bg:#f3f8ef;--card:#fff;--ink:#153a24;--green:#1f6b3a;--on:#fff;--sun:#f2b705;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2117;--card:#183322;--ink:#e8f4e4;--green:#8fd18f;--on:#0f2117;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f2117;--card:#183322;--ink:#e8f4e4;--green:#8fd18f;--on:#0f2117;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:2rem 1.1rem}
+h1{font:700 clamp(2.8rem,14vw,4.5rem)/1 Georgia,serif;color:var(--green);margin:0}
+h2{font-size:1.25rem;margin:2rem 0 .6rem}
+label.veg{display:flex;gap:.8rem;align-items:center;background:var(--card);padding:.9rem 1rem;border-left:5px solid var(--green);margin-bottom:.5rem}
+.veg span{flex:1}
+.veg b{display:block}
+.veg em{font-style:normal;font-size:.8rem;background:var(--sun);color:#222;padding:.15rem .5rem;border-radius:9px}
+input,button{font:inherit}
+input[type=checkbox]{width:1.3rem;height:1.3rem;accent-color:var(--green)}
+input[type=text]{width:100%;padding:.75rem;margin-bottom:.6rem;border:1px solid var(--green);background:var(--card);color:var(--ink)}
+button{width:100%;padding:.9rem;border:0;background:var(--green);color:var(--on);font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun)}
+</style>
+</head>
+<body>
+<main>
+<h1>NOIR Farms</h1>
+<p>Fresh vegetables from our farm. Seeds are sown, harvest is coming.<br>Khet se taazi sabzi, jald aa rahi hai.</p>
+<h2>Choose what you want to pre-book</h2>
+<div id="list"></div>
+<h2>Your details</h2>
+<input type="text" id="name" placeholder="Your name" aria-label="Your name">
+<input type="text" id="area" placeholder="Your area" aria-label="Your area">
+<button id="go">Pre-book on WhatsApp</button>
+<p id="msg" role="status"></p>
+<p>Pre-booking is free. We will share rates and dates before you confirm.</p>
+</main>
+<script>
+// Add your business number with country code, digits only, e.g. "91XXXXXXXXXX"
+const WHATSAPP="9019117283";
+const veg=[["Cucumber","Kheera"],["Fenugreek leaves","Methi"],["Ladies finger","Bhindi"],["Pumpkin","Kaddu"]];
+const $=id=>document.getElementById(id);
+$("list").innerHTML=veg.map(v=>`<label class="veg"><input type="checkbox" value="${v[0]}"><span><b>${v[0]}</b>${v[1]}</span><em>Available soon</em></label>`).join("");
+$("go").onclick=()=>{
+  const picked=[...document.querySelectorAll("#list input:checked")].map(i=>i.value);
+  const name=$("name").value.trim(), area=$("area").value.trim();
+  if(!picked.length||!name||!area){$("msg").textContent="Pick at least one vegetable and enter your name and area.";return}
+  if(!WHATSAPP){$("msg").textContent="Pre-booking opens soon. Please check again.";return}
+  const text=`NOIR Farms pre-booking\nName: ${name}\nArea: ${area}\nVegetables: ${picked.join(", ")}`;
+  location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+};
+</script>
+</body>
+</html>
